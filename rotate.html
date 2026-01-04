@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Random Slide + Rotate Slideshow</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #3fa371;
+
+    /* ❌ REMOVE these 3 lines */
+    /* display: flex; */
+    /* justify-content: center; */
+    /* align-items: center; */
+    min-height: 100vh;
+    overflow: hidden;
+}
+.slideshow-container {
+    position: relative;
+    width: 100vw;          /* ✅ FULL width – removes left margin */
+    max-width: 100%;       /* ✅ No artificial centering */
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;      /* optional: remove rounded edges */
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(51, 230, 146, 0.6);
+    margin: 0;             /* ✅ IMPORTANT: removes auto-centering margin */
+}
+
+      
+        .mySlides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .mySlides.active {
+            opacity: 1;
+        }
+        .mySlides img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: translate(0,0) rotate(0deg); /* Reset */
+        }
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 20px 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: #fff;
+            text-align: center;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+        .dots-container {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            background: #fff;
+            transform: scale(1.3);
+        }
+        /* ===============================
+   FADE ONLY SLIDE TRANSITION
+   =============================== */
+.mySlides {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+
+    /* 👇 THIS controls fade smoothness */
+    transition: opacity 1.5s ease-in-out;
+}
+
+.mySlides.active {
+    opacity: 1;
+}
+
+/* 🚫 NO transform, NO rotate */
+.mySlides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Slower, smoother animations */ /*
+.anim-bl-tr img { animation: comboBLTR 6s ease-out forwards; }
+.anim-tl-br img { animation: comboTLBR 6s ease-out forwards; }
+.anim-left img  { animation: comboLeft 6s ease-out forwards; }
+.anim-right img { animation: comboRight 6s ease-out forwards; }
+
+      
+        @keyframes comboBLTR {
+            from { transform: translate(100vw, 100vh) rotate(360deg); }
+            to { transform: translate(0, 0) rotate(0deg); }
+        }
+        @keyframes comboTLBR {
+            from { transform: translate(-100vw, -100vh) rotate(-360deg); }
+            to { transform: translate(0, 0) rotate(0deg); }
+        }
+        @keyframes comboLeft {
+            from { transform: translateX(-100vw) rotate(360deg); }
+            to { transform: translateX(0) rotate(0deg); }
+        }
+        @keyframes comboRight {
+            from { transform: translateX(100vw) rotate(-360deg); }
+            to { transform: translateX(0) rotate(0deg); }
+        }
+
+        @media (max-width: 768px) {
+            .slideshow-container { width: 95vw; border-radius: 12px; }
+            .caption { padding: 20px 15px 30px; font-size: 1.3rem; }
+        } */
+    </style>
+</head>
+<body>
+
+<div class="slideshow-container">
+    <!-- Your 25 slides - no need for extra classes now (randomized in JS) -->
+    <div class="mySlides active">
+        <img src="img16.jpg" alt="Slide 1">
+        <div class="caption">Awolia No.1</div>
+    </div>
+    <div class="mySlides">
+        <img src="img1.png" alt="Slide 2">
+        <div class="caption">Awolia No.1</div>
+    </div>
+    <!-- Repeat up to 25 -->
+    <div class="mySlides">
+        <img src="img18.jpg" alt="Slide 25">
+        <div class="caption">Awolia No.2 Stadium</div>
+    </div>
+    <div class="mySlides">
+        <img src="img2.png" alt="Slide 25">
+        <div class="caption">Awolia No.2 Stadium</div>
+    </div>
+    <div class="mySlides">
+        <img src="img3.png" alt="Slide 25">
+        <div class="caption">Awolia Student</div>
+    </div>
+    <div class="mySlides">
+        <img src="img4.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img5.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img6.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img7.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img8.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img9.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img10.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img11.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img12.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img13.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img14.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+    <div class="mySlides">
+        <img src="img15.jpg" alt="Slide 25">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+
+
+<div class="dots-container" id="dots"></div>
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.mySlides');
+    const dotsContainer = document.getElementById('dots');
+    let currentSlide = 0;
+
+    // Animation classes
+  //  const animations = ['anim-bl-tr', 'anim-tl-br', 'anim-left', 'anim-right'];
+
+    // Create dots
+    slides.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (index === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+    });
+    const dots = document.querySelectorAll('.dot');
+// new
+function nextSlide() {
+    // Hide current slide
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+
+    // Move to next slide
+    currentSlide = (currentSlide + 1) % slides.length;
+
+    // Show next slide (fade happens via CSS)
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+}
+  /*  function applyRandomAnimation() {
+        // Remove any previous animation class from all slides
+        slides.forEach(slide => {
+            animations.forEach(anim => slide.classList.remove(anim));
+        });
+
+        // Pick random animation and apply to the incoming slide
+        const randomAnim = animations[Math.floor(Math.random() * animations.length)];
+        slides[currentSlide].classList.add(randomAnim);
+    }
+
+    function nextSlide() {
+        slides[currentSlide].classList.remove('active');
+        dots[currentSlide].classList.remove('active');
+
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        // Apply new random animation before activating
+        applyRandomAnimation();
+
+        slides[currentSlide].classList.add('active');
+        dots[currentSlide].classList.add('active');
+    }
+
+    function goToSlide(index) {
+        slides[currentSlide].classList.remove('active');
+        dots[currentSlide].classList.remove('active');
+        currentSlide = index;
+        applyRandomAnimation();
+        slides[currentSlide].classList.add('active');
+        dots[currentSlide].classList.add('active');
+    }
+*/
+    // Start with animation on first slide too
+    applyRandomAnimation();
+// ===============================
+// SLIDE ROTATION SPEED CONTROL
+// ===============================
+// 6000 = 6 seconds
+// 8000 = 8 seconds (slower)
+// 10000 = 10 seconds (very slow)
+//
+// 👉 CHANGE THIS NUMBER ONLY
+setInterval(nextSlide, 10000); // ⬅️ SLOWER ROTATION
+
+</script>
+
+</body>
+</html>

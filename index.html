@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awolia Welcome Slideshow</title>
+
+<style>
+/* ===============================
+   GLOBAL RESET
+   =============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===============================
+   BODY
+   =============================== */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #17d7d4;
+    overflow: hidden;
+}
+
+/* ===============================
+   WELCOME SCREEN
+   =============================== */
+#welcome-screen {
+    position: fixed;
+    inset: 0;
+    background-image: url(img1.png);
+   /* background: #0f0f0f;   */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* BIG WELCOME TEXT */
+#welcome-text {
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 800;
+    color: #3703f4;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-align: center;
+    animation: slideRotate 4s ease-out forwards;
+}
+
+/* TEXT ANIMATION (RIGHT → LEFT + ROTATE) */
+@keyframes slideRotate {
+    from {
+        transform: translateX(100vw) rotate(20deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* ===============================
+   SLIDESHOW (HIDDEN INITIALLY)
+   =============================== */
+.slideshow-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: none; /* SHOW AFTER WELCOME */
+    overflow: hidden;
+}
+
+/* ===============================
+   SLIDES (FADE ONLY)
+   =============================== */
+.mySlides {
+    position: absolute;
+    inset: 10;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    will-change: opacity; /* MOBILE PERFORMANCE */
+}
+
+.mySlides.active {
+    opacity: 1;
+}
+
+/* ===============================
+   IMAGE CLARITY + AUTO-FIT
+   =============================== */
+.mySlides img {
+    width: 100%;
+    height: 100%;
+
+    /* AUTO FIT DIFFERENT IMAGE SIZES */
+    object-fit: cover;        /* Fill screen */
+    object-position: center;  /* Always center */
+
+    image-rendering: auto;
+    backface-visibility: hidden;
+}
+
+/* ===============================
+   CAPTION
+   =============================== */
+.caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 30px 20px;
+   /* background: linear-gradient(to top, rgba(8, 0, 0, 0.85), transparent); 
+   */
+    color: #27d7e7;
+    text-align: center;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 600;
+}
+
+/* ===============================
+   MOBILE OPTIMIZATION
+   =============================== */
+@media (max-width: 768px) {
+    .caption {
+        padding: 20px 15px;
+        font-size: 1.2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===============================
+     WELCOME SCREEN
+     =============================== -->
+<div id="welcome-screen">
+    <div id="welcome-text">WELCOME TO AWOLIA MUSLIM SCHOOLS</div>
+</div>
+
+<!-- ===============================
+     SLIDESHOW
+     =============================== -->
+<div class="slideshow-container" id="slideshow">
+
+    <div class="mySlides active">
+        <img src="img18.jpg" alt="Slide 1">
+        <div class="caption">Awolia No.1</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img2.png" alt="Slide 2">
+        <div class="caption">Awolia Campus</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img3.png" alt="Slide 3">
+        <div class="caption">Awolia No.2 Stadium</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img4.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides active">
+        <img src="img5.jpg" alt="Slide 1">
+        <div class="caption">Awolia No.1</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img6.jpg" alt="Slide 2">
+        <div class="caption">Awolia Campus</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img7.jpg" alt="Slide 3">
+        <div class="caption">Awolia No.2 Stadium</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img8.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides active">
+        <img src="img9.jpg" alt="Slide 1">
+        <div class="caption">Awolia No.1</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img10.jpg" alt="Slide 2">
+        <div class="caption">Awolia Campus</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img11.jpg" alt="Slide 3">
+        <div class="caption">Awolia No.2 Stadium</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img12.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+      <div class="mySlides">
+        <img src="img13.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides active">
+        <img src="img14.jpg" alt="Slide 1">
+        <div class="caption">Awolia No.1</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img15.jpg" alt="Slide 2">
+        <div class="caption">Awolia Campus</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img16.jpg" alt="Slide 3">
+        <div class="caption">Awolia No.2 Stadium</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img17.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+      <div class="mySlides">
+        <img src="img16.jpg" alt="Slide 2">
+        <div class="caption">Awolia Campus</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img17.jpg" alt="Slide 3">
+        <div class="caption">Awolia No.2 Stadium</div>
+    </div>
+
+    <div class="mySlides">
+        <img src="img19.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+ <div class="mySlides">
+        <img src="10.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides">
+        <img src="9.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides">
+        <img src="8.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides">
+        <img src="7.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides">
+        <img src="6.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides">
+        <img src="5.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides">
+        <img src="4.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides">
+        <img src="3.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides">
+        <img src="2.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+     <div class="mySlides">
+        <img src="1.jpg" alt="Slide 4">
+        <div class="caption">Final Masterpiece 25</div>
+    </div>
+</div>
+
+<!-- ===============================
+     JAVASCRIPT
+     =============================== -->
+<script>
+const slides = document.querySelectorAll('.mySlides');
+const slideshow = document.getElementById('slideshow');
+const welcomeScreen = document.getElementById('welcome-screen');
+
+let currentSlide = 0;
+
+/* ===============================
+   SHOW SLIDESHOW AFTER WELCOME
+   =============================== */
+setTimeout(() => {
+    welcomeScreen.style.display = 'none';
+    slideshow.style.display = 'block';
+}, 10000); // ⬅️ Welcome duration (ms)
+
+/* ===============================
+   SLIDE ROTATION (FADE ONLY)
+   =============================== */
+function nextSlide() {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+}
+
+/* ===============================
+   AUTO PLAY SPEED CONTROL
+   =============================== */
+/*
+  6000  = 6 seconds
+  8000  = 8 seconds (recommended)
+  10000 = 10 seconds (very slow)
+*/
+setInterval(nextSlide, 4000);
+</script>
+
+</body>
+</html>
